@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Tahun Baru 2027 - Untuk acaaaaaa ✨🎆</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base & Midnight Theme */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: radial-gradient(ellipse at top, #131c46 0%, #0a0f2c 45%, #040614 100%);
+            color: #ffffff;
+            touch-action: manipulation;
+        }
+
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Shimmer & Glow Effects */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #ffd166 0%, #fff3b0 25%, #f4a261 50%, #ff99c8 75%, #ffd166 100%);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: shimmer 4s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        .text-glow-gold {
+            text-shadow: 0 0 18px rgba(255, 209, 102, 0.55), 0 0 36px rgba(255, 153, 200, 0.35);
+        }
+
+        .badge-glow {
+            box-shadow: 0 0 35px rgba(255, 209, 102, 0.35), 0 0 65px rgba(56, 189, 248, 0.2), inset 0 0 20px rgba(255, 209, 102, 0.2);
+            animation: pulseGlow 2.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(255, 209, 102, 0.35), 0 0 55px rgba(56, 189, 248, 0.2);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 0 45px rgba(255, 209, 102, 0.6), 0 0 80px rgba(232, 121, 249, 0.35);
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(15, 23, 58, 0.45);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.75s infinite;
+            color: #ffd166;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Canvas Layers */
+        #stars-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        #fireworks-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: crosshair;
+        }
+
+        /* Toast Animation */
+        @keyframes toastFloat {
+            0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+            15% { opacity: 1; transform: translateY(0) scale(1); }
+            80% { opacity: 1; transform: translateY(-6px) scale(1); }
+            100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+        }
+
+        .toast-animate {
+            animation: toastFloat 3s ease-out forwards;
+        }
+
+        /* Smooth Fade */
+        .fade-transition {
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    </style>
+</head>
+<body class="w-full h-screen flex items-center justify-center relative select-none">
+
+    <!-- Canvas 1: Bintang Malam & Sparkles -->
+    <canvas id="stars-canvas"></canvas>
+
+    <!-- Canvas 2: Kembang Api Realistis & Confetti (Bisa di-tap/klik) -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Kontrol Sudut Kanan Atas: HANYA Tombol Musik Mute/Unmute -->
+    <div class="fixed top-4 right-4 z-50 flex items-center">
+        <button id="audio-toggle-btn" title="Putar/Bisukan Musik"
+            class="p-2.5 rounded-full glass-card text-amber-200 hover:text-white hover:bg-white/15 transition active:scale-95 shadow-lg hidden">
+            <svg id="icon-sound-on" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            </svg>
+            <svg id="icon-sound-off" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- 1. LAYAR PEMBUKA (OPENING SCREEN) -->
+    <div id="landing-overlay" class="fixed inset-0 z-40 flex flex-col items-center justify-center px-6 text-center fade-transition bg-[#06091e]/85 backdrop-blur-md">
+        <!-- Badge Tahun 2027 Bersinar -->
+        <div class="mb-7 relative">
+            <div class="px-8 py-4 rounded-3xl bg-gradient-to-br from-amber-400/20 via-pink-500/15 to-cyan-400/20 border border-amber-300/40 badge-glow">
+                <span class="font-display font-extrabold text-6xl sm:text-7xl tracking-wider gold-shimmer text-glow-gold">
+                    2027
+                </span>
+            </div>
+        </div>
+
+        <p class="text-cyan-200/90 text-xs sm:text-sm tracking-[0.22em] uppercase mb-3 font-medium">
+            Malam Pergantian Tahun
+        </p>
+
+        <h1 class="font-display font-bold text-2xl sm:text-4xl text-white mb-3 max-w-md leading-snug">
+            Ada kejutan Tahun Baru buat kamu ✨
+        </h1>
+
+        <p class="text-amber-100/80 text-sm sm:text-base mb-8">
+            Spesial untuk <span class="text-amber-300 font-semibold">acaaaaaa</span>
+        </p>
+
+        <button id="open-surprise-btn"
+            class="px-9 py-4 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-fuchsia-500 text-white font-display font-bold text-base sm:text-lg shadow-[0_12px_35px_rgba(244,63,94,0.45)] hover:shadow-[0_14px_45px_rgba(255,209,102,0.55)] hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2.5 border border-white/30">
+            <span>Buka Ucapan Tahun Baru 🎉</span>
+        </button>
+
+        <p class="text-[11px] sm:text-xs text-slate-300/60 mt-5">
+            Ketuk tombol untuk menyalakan kembang api & musik
+        </p>
+    </div>
+
+    <!-- 2. KARTU UTAMA (GLASSMORPHISM) -->
+    <main id="main-card" class="relative z-20 w-[92%] max-w-md sm:max-w-lg glass-card rounded-3xl p-6 sm:p-9 text-center opacity-0 scale-90 pointer-events-none fade-transition">
+
+        <!-- Ornamen Bintang Atas -->
+        <div class="flex justify-center items-center gap-3 mb-3">
+            <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-amber-300/70"></span>
+            <span class="text-xs font-semibold tracking-[0.2em] uppercase text-cyan-300/90">
+                Happy New Year
+            </span>
+            <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-amber-300/70"></span>
+        </div>
+
+        <!-- Judul Utama -->
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl gold-shimmer text-glow-gold mb-1.5 leading-tight">
+            Selamat Tahun Baru 2027!
+        </h2>
+
+        <!-- Nama Penerima Permanen -->
+        <p class="font-romantic text-3xl sm:text-4xl text-pink-200 mb-4 drop-shadow">
+            Untuk acaaaaaa tersayang
+        </p>
+
+        <!-- Kotak Pesan Romantis dengan Typewriter -->
+        <div class="bg-white/5 rounded-2xl p-4 sm:p-5 border border-white/10 mb-6 min-h-[115px] flex items-center justify-center">
+            <p id="typewriter-message" class="text-sm sm:text-base text-slate-100/95 leading-relaxed font-light italic"></p>
+        </div>
+
+        <!-- Tanda Tangan Pengirim Permanen -->
+        <p class="text-xs sm:text-sm text-amber-200/85 mb-6">
+            Dari <span class="font-semibold text-amber-300">Ryuu Untuk Acaa</span> ❤️
+        </p>
+
+        <!-- Tombol-Tombol Interaktif -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="fireworks-btn"
+                class="w-full sm:w-auto px-5 py-3 rounded-full bg-gradient-to-r from-amber-400 via-orange-400 to-rose-500 hover:brightness-110 text-slate-950 font-display font-bold text-sm shadow-[0_8px_24px_rgba(251,191,36,0.4)] active:scale-95 transition-all flex items-center justify-center gap-2 border border-white/40">
+                <span>Nyalakan Kembang Api! 🎆</span>
+            </button>
+
+            <button id="wish-btn"
+                class="w-full sm:w-auto px-5 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-fuchsia-500 hover:brightness-110 text-white font-display font-semibold text-sm shadow-[0_8px_24px_rgba(56,189,248,0.35)] active:scale-95 transition-all flex items-center justify-center gap-2 border border-white/25">
+                <span>Kirim Doa & Harapan ✨</span>
+            </button>
+        </div>
+
+        <!-- Petunjuk Tap Layar -->
+        <p class="text-[11px] text-slate-300/60 mt-4">
+            Tap / klik di mana saja pada layar untuk meledakkan kembang api!
+        </p>
+    </main>
+
+    <!-- Area Toast Doa & Harapan -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-full max-w-sm px-4 flex flex-col items-center gap-2"></div>
+
+    <script>
+        /* ==========================================================================
+           DATA PERMANEN (TERKUNCI - TANPA EDIT / TANPA LOCALSTORAGE)
+           ========================================================================== */
+        const LOCKED_DATA = Object.freeze({
+            recipient: 'acaaaaaa',
+            sender: 'Ryuu Untuk Acaa',
+            year: '2027',
+            message: 'Selamat melangkah ke tahun 2027 bareng aku, acaaaaaa. Semoga tahun ini dipenuhi tawa, kesehatan, rezeki yang lancar, dan kebahagiaan yang tak ada habisnya buat kita berdua. Terima kasih sudah jadi rumah paling nyaman. Love you always!'
+        });
+
+        let isOpened = false;
+        let isMuted = false;
+        let typewriterTimer = null;
+
+        const sweetWishes = [
+            "Semoga acaaaaaa selalu sehat, bahagia, dan dikelilingi hal baik! ✨",
+            "Semua mimpi dan rencanamu di tahun 2027 tercapai ya! 🌟",
+            "Tetap bareng dan saling jaga di setiap langkah! ❤️",
+            "Rezeki lancar, hati tenang, senyum makin lebar! 🥂",
+            "Terima kasih sudah jadi bagian terbaik di hidupku! 💫",
+            "Tahun baru 2027, semangat baru, cinta tetap sama (bahkan nambah)! 🥰"
+        ];
+
+        /* ==========================================================================
+           DOM ELEMENTS
+           ========================================================================== */
+        const landingOverlay = document.getElementById('landing-overlay');
+        const openSurpriseBtn = document.getElementById('open-surprise-btn');
+        const mainCard = document.getElementById('main-card');
+        const typewriterMessage = document.getElementById('typewriter-message');
+
+        const fireworksBtn = document.getElementById('fireworks-btn');
+        const wishBtn = document.getElementById('wish-btn');
+        const toastContainer = document.getElementById('toast-container');
+
+        const audioToggleBtn = document.getElementById('audio-toggle-btn');
+        const iconSoundOn = document.getElementById('icon-sound-on');
+        const iconSoundOff = document.getElementById('icon-sound-off');
+
+        /* ==========================================================================
+           EFEK KETIK (TYPEWRITER)
+           ========================================================================== */
+        function runTypewriter(text, speed = 34) {
+            if (typewriterTimer) clearInterval(typewriterTimer);
+            typewriterMessage.textContent = '';
+            typewriterMessage.classList.add('typing-cursor');
+
+            let idx = 0;
+            const fullText = `"${text}"`;
+            typewriterTimer = setInterval(() => {
+                if (idx < fullText.length) {
+                    typewriterMessage.textContent += fullText.charAt(idx);
+                    idx++;
+                } else {
+                    clearInterval(typewriterTimer);
+                    setTimeout(() => {
+                        typewriterMessage.classList.remove('typing-cursor');
+                    }, 900);
+                }
+            }, speed);
+        }
+
+        /* ==========================================================================
+           WEB AUDIO API - CHIME / MELODI PERAYAAN LEMBUT
+           ========================================================================== */
+        let audioCtx = null;
+        let masterGain = null;
+        let melodyInterval = null;
+        let noteIdx = 0;
+
+        // Melodi perayaan hangat (C Major / A Minor chimes)
+        const celebrationNotes = [
+            523.25, 659.25, 783.99, 1046.50, // C5, E5, G5, C6
+            783.99, 659.25, 587.33, 659.25,  // G5, E5, D5, E5
+            440.00, 523.25, 659.25, 880.00,  // A4, C5, E5, A5
+            783.99, 587.33, 523.25, 659.25   // G5, D5, C5, E5
+        ];
+
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.value = isMuted ? 0 : 0.1;
+                    masterGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (melodyInterval) clearInterval(melodyInterval);
+                melodyInterval = setInterval(() => {
+                    if (!isMuted) {
+                        playChime(celebrationNotes[noteIdx]);
+                        noteIdx = (noteIdx + 1) % celebrationNotes.length;
+                    }
+                }, 580);
+            } catch (err) {
+                console.warn('Audio gagal diinisialisasi:', err);
+            }
+        }
+
+        function playChime(freq) {
+            if (!audioCtx || isMuted) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.35, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 1.6);
+
+            osc.connect(gain);
+            gain.connect(masterGain);
+
+            osc.start(now);
+            osc.stop(now + 1.7);
+        }
+
+        function playBurstPop() {
+            if (!audioCtx || isMuted) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220 + Math.random() * 140, now);
+            osc.frequency.exponentialRampToValueAtTime(60, now + 0.18);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 0.24);
+        }
+
+        audioToggleBtn.addEventListener('click', () => {
+            isMuted = !isMuted;
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.1, audioCtx.currentTime, 0.04);
+            }
+            iconSoundOn.classList.toggle('hidden', isMuted);
+            iconSoundOff.classList.toggle('hidden', !isMuted);
+        });
+
+        /* ==========================================================================
+           CANVAS 1: BINTANG BERKELIP & SPARKLES
+           ========================================================================== */
+        const starsCanvas = document.getElementById('stars-canvas');
+        const starsCtx = starsCanvas.getContext('2d');
+        let stars = [];
+
+        function initStars() {
+            stars = [];
+            const count = Math.min(140, Math.floor((starsCanvas.width * starsCanvas.height) / 7500));
+            for (let i = 0; i < count; i++) {
+                stars.push({
+                    x: Math.random() * starsCanvas.width,
+                    y: Math.random() * starsCanvas.height,
+                    r: Math.random() * 1.7 + 0.4,
+                    alpha: Math.random(),
+                    speed: Math.random() * 0.018 + 0.005,
+                    dir: Math.random() > 0.5 ? 1 : -1,
+                    hue: Math.random() > 0.7 ? '255, 225, 160' : '220, 235, 255'
+                });
+            }
+        }
+
+        function animateStars() {
+            starsCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+            for (let s of stars) {
+                s.alpha += s.speed * s.dir;
+                if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+                if (s.alpha <= 0.12) { s.alpha = 0.12; s.dir = 1; }
+                starsCtx.beginPath();
+                starsCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                starsCtx.fillStyle = `rgba(${s.hue}, ${s.alpha})`;
+                starsCtx.fill();
+            }
+            requestAnimationFrame(animateStars);
+        }
+
+        /* ==========================================================================
+           CANVAS 2: KEMBANG API REALISTIS & CONFETTI
+           ========================================================================== */
+        const fwCanvas = document.getElementById('fireworks-canvas');
+        const fwCtx = fwCanvas.getContext('2d');
+
+        let rockets = [];
+        let particles = [];
+        let confetti = [];
+        let autoLaunchTimer = null;
+
+        const palettes = [
+            ['#ffd166', '#ffe8a3', '#f4a261', '#ffffff'], // Gold
+            ['#ff8fab', '#ffb3c1', '#fb7185', '#ffe5ec'], // Rose Gold
+            ['#22d3ee', '#67e8f9', '#a5f3fc', '#ffffff'], // Cyan
+            ['#e879f9', '#f0abfc', '#c084fc', '#ffd166']  // Magenta + Gold
+        ];
+
+        function launchRocket(targetX, targetY) {
+            const startX = targetX !== undefined
+                ? targetX + (Math.random() - 0.5) * 90
+                : Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1;
+            const startY = fwCanvas.height;
+            const destX = targetX !== undefined ? targetX : startX + (Math.random() - 0.5) * 120;
+            const destY = targetY !== undefined ? targetY : Math.random() * fwCanvas.height * 0.42 + fwCanvas.height * 0.12;
+
+            const palette = palettes[Math.floor(Math.random() * palettes.length)];
+            const dx = destX - startX;
+            const dy = destY - startY;
+            const dist = Math.hypot(dx, dy);
+            const speed = 11 + Math.random() * 3.5;
+
+            rockets.push({
+                x: startX,
+                y: startY,
+                vx: (dx / dist) * speed,
+                vy: (dy / dist) * speed,
+                destY: destY,
+                color: palette[0],
+                palette: palette,
+                trail: []
+            });
+        }
+
+        function explodeFirework(x, y, palette, count = 65) {
+            playBurstPop();
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6.2 + 1.5;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.014 + 0.008,
+                    size: Math.random() * 2.4 + 1.2,
+                    gravity: 0.065,
+                    friction: 0.975,
+                    trail: []
+                });
+            }
+        }
+
+        function spawnConfettiBurst(originX, originY, count = 36) {
+            const colors = ['#ffd166', '#ff8fab', '#22d3ee', '#e879f9', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 7 + 2;
+                confetti.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 3,
+                    w: Math.random() * 7 + 4,
+                    h: Math.random() * 4 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.2,
+                    alpha: 1,
+                    decay: Math.random() * 0.01 + 0.005,
+                    gravity: 0.12
+                });
+            }
+        }
+
+        function spawnBigSalvo() {
+            const w = fwCanvas.width;
+            const h = fwCanvas.height;
+            launchRocket(w * 0.2, h * 0.28);
+            setTimeout(() => launchRocket(w * 0.5, h * 0.22), 160);
+            setTimeout(() => launchRocket(w * 0.8, h * 0.3), 320);
+            setTimeout(() => launchRocket(w * 0.35, h * 0.36), 480);
+            setTimeout(() => launchRocket(w * 0.65, h * 0.26), 620);
+        }
+
+        function animateFireworks() {
+            fwCtx.globalCompositeOperation = 'destination-out';
+            fwCtx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+            fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+            fwCtx.globalCompositeOperation = 'lighter';
+
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                const r = rockets[i];
+                r.trail.push({ x: r.x, y: r.y });
+                if (r.trail.length > 6) r.trail.shift();
+
+                r.x += r.vx;
+                r.y += r.vy;
+
+                fwCtx.beginPath();
+                if (r.trail.length > 0) {
+                    fwCtx.moveTo(r.trail[0].x, r.trail[0].y);
+                    fwCtx.lineTo(r.x, r.y);
+                }
+                fwCtx.strokeStyle = r.color;
+                fwCtx.lineWidth = 2.2;
+                fwCtx.stroke();
+
+                if (r.y <= r.destY) {
+                    explodeFirework(r.x, r.y, r.palette, 68);
+                    rockets.splice(i, 1);
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.trail.push({ x: p.x, y: p.y });
+                if (p.trail.length > 4) p.trail.shift();
+
+                p.vx *= p.friction;
+                p.vy *= p.friction;
+                p.vy += p.gravity;
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.save();
+                fwCtx.globalAlpha = p.alpha;
+                fwCtx.strokeStyle = p.color;
+                fwCtx.lineWidth = p.size;
+                fwCtx.lineCap = 'round';
+                fwCtx.beginPath();
+                if (p.trail.length > 0) {
+                    fwCtx.moveTo(p.trail[0].x, p.trail[0].y);
+                } else {
+                    fwCtx.moveTo(p.x, p.y);
+                }
+                fwCtx.lineTo(p.x, p.y);
+                fwCtx.stroke();
+                fwCtx.restore();
+            }
+
+            fwCtx.globalCompositeOperation = 'source-over';
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += c.gravity;
+                c.vx *= 0.99;
+                c.rot += c.rotSpeed;
+                c.alpha -= c.decay;
+
+                if (c.alpha <= 0) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+
+                fwCtx.save();
+                fwCtx.translate(c.x, c.y);
+                fwCtx.rotate(c.rot);
+                fwCtx.globalAlpha = c.alpha;
+                fwCtx.fillStyle = c.color;
+                fwCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                fwCtx.restore();
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        function resizeCanvases() {
+            starsCanvas.width = window.innerWidth;
+            starsCanvas.height = window.innerHeight;
+            fwCanvas.width = window.innerWidth;
+            fwCanvas.height = window.innerHeight;
+            initStars();
+        }
+
+        /* ==========================================================================
+           TOAST DOA & HARAPAN
+           ========================================================================== */
+        function showToast(text) {
+            if (toastContainer.children.length > 2) {
+                toastContainer.removeChild(toastContainer.firstChild);
+            }
+            const el = document.createElement('div');
+            el.className = 'glass-card bg-gradient-to-r from-amber-500/25 via-pink-500/25 to-cyan-500/25 border border-amber-200/40 text-white text-xs sm:text-sm font-medium px-5 py-2.5 rounded-full shadow-2xl text-center toast-animate';
+            el.textContent = text;
+            toastContainer.appendChild(el);
+            setTimeout(() => {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            }, 3000);
+        }
+
+        /* ==========================================================================
+           INTERAKSI UTAMA
+           ========================================================================== */
+        openSurpriseBtn.addEventListener('click', () => {
+            if (isOpened) return;
+            isOpened = true;
+
+            initAudio();
+            audioToggleBtn.classList.remove('hidden');
+
+            landingOverlay.style.opacity = '0';
+            landingOverlay.style.transform = 'scale(1.06)';
+            setTimeout(() => landingOverlay.classList.add('hidden'), 800);
+
+            spawnBigSalvo();
+            spawnConfettiBurst(window.innerWidth / 2, window.innerHeight * 0.45, 45);
+
+            if (autoLaunchTimer) clearInterval(autoLaunchTimer);
+            autoLaunchTimer = setInterval(() => {
+                launchRocket();
+                if (Math.random() > 0.55) {
+                    setTimeout(() => launchRocket(), 280);
+                }
+            }, 1350);
+
+            setTimeout(() => {
+                mainCard.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+                mainCard.classList.add('opacity-100', 'scale-100');
+                runTypewriter(LOCKED_DATA.message, 32);
+            }, 350);
+        });
+
+        fwCanvas.addEventListener('click', (e) => {
+            if (!isOpened) return;
+            const palette = palettes[Math.floor(Math.random() * palettes.length)];
+            explodeFirework(e.clientX, e.clientY, palette, 58);
+        });
+
+        fireworksBtn.addEventListener('click', () => {
+            spawnBigSalvo();
+        });
+
+        wishBtn.addEventListener('click', () => {
+            const rect = wishBtn.getBoundingClientRect();
+            spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34);
+            const randomWish = sweetWishes[Math.floor(Math.random() * sweetWishes.length)];
+            showToast(randomWish);
+            playChime(880);
+        });
+
+        /* ==========================================================================
+           START ON LOAD
+           ========================================================================== */
+        window.addEventListener('resize', resizeCanvases);
+        window.onload = function () {
+            resizeCanvases();
+            animateStars();
+            animateFireworks();
+        };
+    </script>
+</body>
+</html>
